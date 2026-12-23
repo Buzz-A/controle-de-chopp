@@ -6,10 +6,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Lilita+One&display=swap">
 <style>
-:root{color-scheme:light dark;--gold:light-dark(#ffc21a,#7a3d08);--bg:light-dark(#fff,#241007);--ink:light-dark(#35180a,#ffeccb);--soft:light-dark(#fff1c9,#3b1d0d);--line:light-dark(#e6cf96,#6b3e1f);--red:light-dark(#c3201a,#ff8a70);--beer:#f5a300;--btn:light-dark(#35180a,#ffd257);--btnink:light-dark(#fff,#35180a)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--gold:#ffc21a;--bg:#fff;--ink:#35180a;--soft:#fff1c9;--line:#e6cf96;--red:#c3201a;--redink:#fff;--beer:#f5a300;--btn:#35180a;--btnink:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--gold:#7a3d08;--bg:#241007;--ink:#ffeccb;--soft:#3b1d0d;--line:#6b3e1f;--red:#ff8a70;--redink:#241007;--btn:#ffd257;--btnink:#35180a}}
+:root[data-theme=dark]{color-scheme:dark;--gold:#7a3d08;--bg:#241007;--ink:#ffeccb;--soft:#3b1d0d;--line:#6b3e1f;--red:#ff8a70;--redink:#241007;--btn:#ffd257;--btnink:#35180a}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:hidden;overflow-x:clip;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 h1,h2,.big{font-family:"Lilita One",Figtree,sans-serif;font-weight:400;line-height:1.05;margin:0}
 h1{font-size:clamp(32px,6vw,50px);overflow-wrap:anywhere}h2{font-size:27px;margin-bottom:12px}h3{margin:0 0 4px;font-size:18px}p{margin:0 0 12px;max-width:68ch}
 .w{max-width:1120px;margin:auto;padding-inline:max(16px,4vw)}
@@ -34,14 +35,14 @@ button.q{border-color:transparent;background:none;text-decoration:underline;padd
 .tap svg{width:100%}.tap .cnt{display:grid;grid-template-columns:minmax(0,1fr) 48px 78px 56px;gap:8px;align-items:center;margin-block:8px}.cnt .big{text-align:center}
 .cnt button{font-size:26px;min-height:56px;padding:0}.in.n{text-align:center;font-weight:800;padding-inline:4px}.cnt .in.n{font-size:22px;min-height:56px}
 .tap .m{grid-column:1/-1}
-.warn{background:var(--red);color:light-dark(#fff,#241007);padding:10px 14px;border-radius:12px;font-weight:600;margin:0;max-width:none}
+.warn{background:var(--red);color:var(--redink);padding:10px 14px;border-radius:12px;font-weight:600;margin:0;max-width:none}
 dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:0 16px;max-width:620px}dt,dd{margin:0;padding:9px 0;border-bottom:1px solid var(--line)}dd{text-align:right;font-weight:800}
 .tot{font-size:20px;font-weight:800}
 .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px}
 .kegs{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}.kegs figure{margin:0;width:74px;text-align:center;font-weight:800}
 .bar{height:20px;border-radius:99px;background:var(--soft);border:2px solid var(--ink);overflow:hidden}.bar i{display:block;height:100%;background:var(--beer)}
 .h{display:grid;gap:6px;padding-block:14px;border-bottom:1px solid var(--line)}.h .row{justify-content:space-between}
-dialog{border:0;border-radius:22px;background:var(--bg);color:var(--ink);width:min(720px,calc(100vw - 20px));max-height:92dvh;padding:20px;overflow-y:auto}dialog::backdrop{background:#24100799}
+dialog{border:0;border-radius:22px;background:var(--bg);color:var(--ink);width:min(720px,calc(100vw - 20px));max-height:92vh;max-height:92dvh;padding:20px;overflow-y:auto}dialog::backdrop{background:#24100799}
 fieldset{border:0;padding:0;margin:20px 0 0}legend{font:400 21px "Lilita One",sans-serif;padding:0;margin-bottom:8px}
 .it{background:var(--soft);border-radius:14px;padding:12px;margin-bottom:10px}
 pre{overflow:auto;max-height:380px;background:var(--soft);padding:14px;border-radius:14px;font-size:13px;line-height:1.45}
@@ -52,7 +53,8 @@ ol,ul{margin:0;padding-left:22px;max-width:70ch}li{margin-bottom:8px}a{color:inh
 .dv .h:last-child{border:0;padding-bottom:0}.dv .bar{background:var(--bg)}
 .chk{display:inline-flex;gap:8px;align-items:center;min-height:44px;margin-right:14px}.chk input{width:22px;height:22px;accent-color:var(--red)}
 #msg{position:sticky;top:0;z-index:2}#msg:empty{display:none}#msg p{border-radius:0;text-align:center}
-@media(max-width:480px){nav{gap:0;justify-content:space-between}nav a{padding:10px 9px;font-size:14px}}
+.ini{display:grid;grid-template-columns:minmax(0,1fr) minmax(90px,170px);gap:24px;align-items:center}
+@media(max-width:480px){.ini{grid-template-columns:minmax(0,1fr);gap:18px}.ini>svg{width:110px;grid-row:1}nav{gap:0;justify-content:space-between}nav a{padding:10px 9px;font-size:14px}}
 @media(max-width:380px){nav a{padding:12px 6px;font-size:13px}.tap{padding:14px;grid-template-columns:84px 1fr}.tap .cnt{grid-template-columns:minmax(0,1fr) 44px 60px 44px;gap:6px}dialog .g{grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr))}dialog{padding:16px}}
 [hidden]{display:none!important}
 </style></head><body>
@@ -332,7 +334,7 @@ function calc(ev){
     const ok=zs.filter(y=>y.z.ml);
     if(!c&&meter&&ok.length){const g=k=>meter*(1-lossP(ev)/100)*1000*ok.reduce((s,y)=>s+y.z[k]/y.z.ml,0)/ok.length;rev=g('price');ccost=g('cc');est=true}
     const x={t,taken,back,cost,cups:c,zs,bl,sold,meter,served,rev,ccost,est,left:Math.max(0,taken-served),loss:meter&&c?Math.max(0,meter-sold):0,odd:meter&&c&&meter<sold*.97,over:taken&&served>taken*1.03};
-    o.taps.push(x);for(const k of['taken','back','cost','cups','sold','served','rev','ccost','loss'])o[k]+=x[k];o.est||=est}
+    o.taps.push(x);for(const k of['taken','back','cost','cups','sold','served','rev','ccost','loss'])o[k]+=x[k];o.est=o.est||est}
   o.left=Math.max(0,o.taken-o.served);o.spent=o.cost+o.ccost+o.extra;o.profit=o.rev-o.spent;o.lpp=ev.people?o.served/ev.people:0;o.out=o.taken>0&&o.left<o.taken*.05;return o}
 function rateOf(hs){const pt=hs.reduce((s,h)=>s+h.e.people*h.e.hours,0);return pt?hs.reduce((s,h)=>s+h.c.served,0)/pt:0}
 const hist=()=>list().filter(e=>e.done&&e.people>0&&e.hours>0).map(e=>({e,c:calc(e)})).filter(h=>h.c.served>0);
@@ -357,7 +359,7 @@ function worth(c){const ys=c.taps.flatMap(x=>x.zs.map(y=>({...y,x})));if(!ys.len
   return`<section><h2>Qual copo vale mais a pena</h2><p>O que sobra depois de pagar o chopp e o copo. Por litro é a comparação justa, porque o barril é o mesmo.${nb?' Falta o custo do barril em alguma torneira, então ali a sobra está maior que a real.':''}</p>${ys.sort((a,b)=>b.u.litre-a.u.litre).map(y=>`<div class="h"><div class="row"><h3>${E(y.x.t.name)}, ${f(y.z.ml)} ml a ${R(y.z.price)}</h3><b>${R(y.u.litre)} por litro</b></div><div class="bar" aria-hidden="true"><i style="width:${top>0?Math.max(0,y.u.litre/top*100):0}%"></i></div><span>Sobram ${R(y.u.cup)} por copo: ${R(y.z.price)} menos ${R(y.u.beer)} de chopp e ${R(y.z.cc)} do copo.</span></div>`).join('')}</section>`}
 function vEvento(){
   const L=list(),ev=all()[cur]||L.find(e=>!e.done)||L[0];
-  if(!ev)return`<div class="hero"><div class="w" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(90px,170px);gap:24px;align-items:center"><div><h1>${state==='wait'?'Abrindo seus eventos':'Seu primeiro evento'}</h1><p style="margin:12px 0 18px">Diga quantos barris vai levar e o preço do copo. O app mostra quanto saiu, quanto você ganhou e quantos barris levar no próximo.</p><div class="row"><button class="p" data-a="new" ${state==='ok'?'':'disabled'}>Criar evento</button><button data-a="demo">Ver um exemplo</button></div></div>${keg(.72,'Barril de chopp')}</div></div>${FO}`;
+  if(!ev)return`<div class="hero"><div class="w ini"><div><h1>${state==='wait'?'Abrindo seus eventos':'Seu primeiro evento'}</h1><p style="margin:12px 0 18px">Diga quantos barris vai levar e o preço do copo. O app mostra quanto saiu, quanto você ganhou e quantos barris levar no próximo.</p><div class="row"><button class="p" data-a="new" ${state==='ok'?'':'disabled'}>Criar evento</button><button data-a="demo">Ver um exemplo</button></div></div>${keg(.72,'Barril de chopp')}</div></div>${FO}`;
   const c=calc(ev),N=nd(ev),dy=dayOf(ev);
   return`<div class="hero"><div class="w"><div class="top"><select id="sel" aria-label="Escolher evento">${L.map(e=>`<option value="${E(e.id)}" ${e===ev?'selected':''}>${E(e.name)} · ${dt(e.date)}</option>`).join('')}</select><div class="row"><button data-a="edit">Editar</button><button data-a="new">Novo evento</button></div></div>
 <h1>${E(ev.name)}</h1><p style="margin:6px 0 0">${span(ev)}, ${f(ev.people)} pessoas, ${f(ev.hours,1)} horas${nd(ev)>1?` por dia (${f(ev.hours*nd(ev),1)} no total)`:''}${ev.done?'. Encerrado':''}</p>
@@ -406,8 +408,8 @@ async function create(ev){all()[ev.id]=ev;cur=ev.id;if(!demo)ls.s('chopp-cur',cu
   try{await put(ev.id,()=>db.doc('events/'+ev.id).set(ev));return true}catch(e){q[ev.id]=null;delete evs[ev.id];render();fail(e);return false}}
 let tm=0;
 function cup(ev,t,n){
-  if(demo){const c=structuredClone(ev.counts||{});c.x??={};if(cnt(ev,t)+n<0)return;c.x[t]=(c.x[t]||0)+n;const e={...ev,counts:c};const x=arr(e.taps).find(x=>sizes(x).some(z=>z.id===t.split('~')[0]));if(x)e.meters={...e.meters,[x.id]:Math.round(sizes(x).reduce((s,z)=>s+cups(e,z.id)*z.ml/1000,0)*10.8)/10};demo[ev.id]=e;return render()}
-  if(cnt(ev,t)+n<0)return;const m=mine[ev.id]??={c:{...(ev.counts?.[dev]||{})},d:0};m.c[t]=(m.c[t]||0)+n;m.d=1;m.r=(m.r||0)+1;ls.s('chopp-mine',mine);render();clearTimeout(tm);tm=setTimeout(flush,900)}
+  if(demo){const c=JSON.parse(JSON.stringify(ev.counts||{}));c.x=c.x||{};if(cnt(ev,t)+n<0)return;c.x[t]=(c.x[t]||0)+n;const e={...ev,counts:c};const x=arr(e.taps).find(x=>sizes(x).some(z=>z.id===t.split('~')[0]));if(x)e.meters={...e.meters,[x.id]:Math.round(sizes(x).reduce((s,z)=>s+cups(e,z.id)*z.ml/1000,0)*10.8)/10};demo[ev.id]=e;return render()}
+  if(cnt(ev,t)+n<0)return;const m=mine[ev.id]=mine[ev.id]||{c:{...(ev.counts?.[dev]||{})},d:0};m.c[t]=(m.c[t]||0)+n;m.d=1;m.r=(m.r||0)+1;ls.s('chopp-mine',mine);render();clearTimeout(tm);tm=setTimeout(flush,900)}
 let busy=false;
 async function flush(){if(!db||busy)return;busy=true;clearTimeout(tm);
   for(const id in mine){const m=mine[id];if(!m.d)continue;if(!evs[id])continue;const r=m.r;
