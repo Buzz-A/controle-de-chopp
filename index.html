@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Controle de chopp</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Controle de venda de chopp por evento: copos, barris, custos e lucro.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Lilita+One&display=swap">
+<style>
+:root{color-scheme:light dark;--gold:light-dark(#ffc21a,#7a3d08);--bg:light-dark(#fff,#241007);--ink:light-dark(#35180a,#ffeccb);--soft:light-dark(#fff1c9,#3b1d0d);--line:light-dark(#e6cf96,#6b3e1f);--red:light-dark(#c3201a,#ff8a70);--beer:#f5a300;--btn:light-dark(#35180a,#ffd257);--btnink:light-dark(#fff,#35180a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Lilita One",Figtree,sans-serif;font-weight:400;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,6vw,50px);overflow-wrap:anywhere}h2{font-size:27px;margin-bottom:12px}h3{margin:0 0 4px;font-size:18px}p{margin:0 0 12px;max-width:68ch}
+.w{max-width:1120px;margin:auto;padding-inline:max(16px,4vw)}
+header{background:var(--gold)}
+nav{display:flex;gap:4px;overflow-x:auto;padding-block:10px}
+nav a{flex:none;color:inherit;text-decoration:none;font-weight:800;padding:10px 14px;border-radius:99px}
+nav a[aria-current]{background:var(--btn);color:var(--btnink)}
+.hero{background:var(--gold);padding-block:14px 26px}
+.foam{display:block;width:100%;height:34px;background:var(--gold);color:var(--bg)}
+main .w.b{padding-block:22px 48px;display:grid;gap:34px}
+button,.in,select{font:inherit;color:inherit;min-height:44px;border-radius:12px;border:2px solid var(--ink);background:var(--bg);padding:8px 14px}
+button{font-weight:800;cursor:pointer}button.p{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
+button.q{border-color:transparent;background:none;text-decoration:underline;padding-inline:6px}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.in,select{width:100%;font-size:16px}label{display:block;font-weight:600;font-size:15px}label small,.mut{font-weight:400;opacity:.85;font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.top{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:14px}.top select{width:auto;max-width:100%}
+.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin-top:18px}
+.k .big{font-size:clamp(28px,5vw,42px);display:block}
+.taps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:18px}
+.tap{background:var(--soft);border-radius:22px;padding:18px;display:grid;grid-template-columns:104px 1fr;gap:16px;align-items:center}
+.tap svg{width:100%}.tap .cnt{display:grid;grid-template-columns:minmax(0,1fr) 48px 78px 56px;gap:8px;align-items:center;margin-block:8px}.cnt .big{text-align:center}
+.cnt button{font-size:26px;min-height:56px;padding:0}.in.n{text-align:center;font-weight:800;padding-inline:4px}.cnt .in.n{font-size:22px;min-height:56px}
+.tap .m{grid-column:1/-1}
+.warn{background:var(--red);color:light-dark(#fff,#241007);padding:10px 14px;border-radius:12px;font-weight:600;margin:0;max-width:none}
+dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:0 16px;max-width:620px}dt,dd{margin:0;padding:9px 0;border-bottom:1px solid var(--line)}dd{text-align:right;font-weight:800}
+.tot{font-size:20px;font-weight:800}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px}
+.kegs{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}.kegs figure{margin:0;width:74px;text-align:center;font-weight:800}
+.bar{height:20px;border-radius:99px;background:var(--soft);border:2px solid var(--ink);overflow:hidden}.bar i{display:block;height:100%;background:var(--beer)}
+.h{display:grid;gap:6px;padding-block:14px;border-bottom:1px solid var(--line)}.h .row{justify-content:space-between}
+dialog{border:0;border-radius:22px;background:var(--bg);color:var(--ink);width:min(720px,calc(100vw - 20px));max-height:92dvh;padding:20px;overflow-y:auto}dialog::backdrop{background:#24100799}
+fieldset{border:0;padding:0;margin:20px 0 0}legend{font:400 21px "Lilita One",sans-serif;padding:0;margin-bottom:8px}
+.it{background:var(--soft);border-radius:14px;padding:12px;margin-bottom:10px}
+pre{overflow:auto;max-height:380px;background:var(--soft);padding:14px;border-radius:14px;font-size:13px;line-height:1.45}
+.dia{overflow-x:auto}.dia svg{min-width:640px;width:100%;display:block}
+ol,ul{margin:0;padding-left:22px;max-width:70ch}li{margin-bottom:8px}a{color:inherit}
+.sz{padding:10px 0;border-bottom:1px solid var(--line);margin-bottom:10px}.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:end}.ct{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;gap:8px;align-items:end;margin-bottom:10px}
+.dq{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;align-items:end}
+.dv .h:last-child{border:0;padding-bottom:0}.dv .bar{background:var(--bg)}
+.chk{display:inline-flex;gap:8px;align-items:center;min-height:44px;margin-right:14px}.chk input{width:22px;height:22px;accent-color:var(--red)}
+#msg{position:sticky;top:0;z-index:2}#msg:empty{display:none}#msg p{border-radius:0;text-align:center}
+@media(max-width:480px){nav{gap:0;justify-content:space-between}nav a{padding:10px 9px;font-size:14px}}
+@media(max-width:380px){nav a{padding:12px 6px;font-size:13px}.tap{padding:14px;grid-template-columns:84px 1fr}.tap .cnt{grid-template-columns:minmax(0,1fr) 44px 60px 44px;gap:6px}dialog .g{grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr))}dialog{padding:16px}}
+[hidden]{display:none!important}
+</style></head><body>
+<header><nav class="w" aria-label="Seções"><a href="#evento">Evento</a><a href="#previsao">Próximo evento</a><a href="#historico">Histórico</a><a href="#medidor">Medidor</a></nav></header>
+<div id="msg" role="status"></div>
+<main id="v"></main>
+<main id="med" hidden>
+<div class="hero"><div class="w"><h1>Medidor na chopeira</h1><p style="margin-top:10px">O sensor fica na mangueira, entre o barril e a chopeira. Cada litro que passa gira uma pecinha, a placa conta os giros e mostra os litros no seu celular, sem precisar de internet.</p></div></div>
+<svg class="foam" viewBox="0 0 1200 34" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 34V18q30 -22 60 0q40 -14 80 0q30 -20 60 0q30 -22 60 0q40 -14 80 0q30 -20 60 0q30 -22 60 0q40 -14 80 0q30 -20 60 0q30 -22 60 0q40 -14 80 0q30 -20 60 0q30 -22 60 0q40 -14 80 0q30 -20 60 0q30 -22 60 0q40 -14 80 0q30 -20 60 0V34Z"/></svg>
+<div class="w b">
+<section><h2>Como liga</h2><div class="dia"><svg viewBox="0 0 900 400" role="img" aria-label="Barril ligado ao sensor de vazão, do sensor para a chopeira, e o sensor ligado por três fios à placa ESP32" font-family="Figtree,sans-serif" font-size="16" font-weight="600" fill="currentColor">
+<path d="M128 70V40H330V130H400M480 130H600" fill="none" stroke="#f5a300" stroke-width="12" stroke-linejoin="round"/>
+<g stroke="currentColor" stroke-width="3"><rect x="60" y="72" width="136" height="180" rx="20" fill="#b9c0c4"/><path d="M60 118H196M60 206H196" fill="none"/><rect x="400" y="100" width="80" height="60" rx="10" fill="#fff"/><circle cx="440" cy="130" r="19" fill="#ffc21a"/><path d="M440 113V147M423 130H457" /><rect x="600" y="70" width="190" height="150" rx="16" fill="#b9c0c4"/><path d="M790 110h34v30" fill="none" stroke-width="12"/><path d="M806 160h38l-5 60h-28z" fill="#ffc21a"/><rect x="370" y="290" width="180" height="90" rx="10" fill="#1d6b52"/></g>
+<g fill="none" stroke-width="4"><path d="M420 160V290" stroke="#d3281e"/><path d="M440 160V205M440 245V290" stroke="#e0a800"/><path d="M460 160V290" stroke="currentColor"/></g>
+<rect x="424" y="205" width="32" height="40" rx="5" fill="#ffe9ad" stroke="currentColor" stroke-width="2"/>
+<g fill="#35180a"><text x="128" y="168" text-anchor="middle">Barril</text><text x="695" y="150" text-anchor="middle">Chopeira</text></g><text x="460" y="342" text-anchor="middle" fill="#fff">Placa ESP32</text>
+<text x="440" y="86" text-anchor="middle">Sensor de vazão</text><text x="408" y="236" text-anchor="end">Vermelho no 5V (VIN)</text><text x="476" y="246">Amarelo, pelos resistores, no pino 27</text><text x="476" y="272">Preto no GND</text></svg></div>
+<p>O cilindro de CO₂ e a extratora continuam como estão. Cada torneira precisa do próprio sensor, e a placa aceita até quatro (pinos 27, 26, 25 e 33).</p></section>
+<section><h2>O que comprar</h2><ul>
+<li><b>Sensor para o chopp:</b> um modelo próprio para bebida, como o Swissflow SF800 (<a href="https://www.daitron.com/swissflow-flowmeter">5.500 pulsos por litro, corpo em PVDF</a>). Peça ao vendedor o laudo de grau alimentício e o preço no Brasil.</li>
+<li><b>Sensor para testar com água:</b> YF-S401, <a href="https://www.usinainfo.com.br/sensores-de-fluxo-e-vazao/sensor-de-fluxo-de-agua-yf-s401-03-6-lmin-2580-pulsos-2841.html">R$ 44,82 no Pix na UsinaInfo</a> em dezembro de 2026. O anúncio não diz que é grau alimentício e a passagem tem só 3,5 mm, o que tende a fazer espuma. Não use no chopp que você vai vender.</li>
+<li><b>Placa ESP32 DevKit</b> de 30 pinos, uma para até quatro torneiras.</li>
+<li><b>Resistores de 22 kΩ e 47 kΩ</b>, um de cada por sensor.</li>
+<li><b>Fonte USB 5V ou power bank</b>, cabo USB de dados e caixinha vedada contra respingo.</li>
+<li><b>Conexões e mangueira atóxica</b> na mesma medida da sua linha de chopp.</li></ul></section>
+<section><h2>Montagem</h2><ol>
+<li>Com tudo desligado, ligue o fio vermelho do sensor no VIN (5V) e o preto no GND.</li>
+<li>No fio amarelo, coloque o resistor de 22 kΩ até o pino 27. Do pino 27, ligue o de 47 kΩ ao GND. Eles baixam o sinal de 5V, que queimaria a placa. As cores dos fios podem mudar, então confira a folha do seu sensor.</li>
+<li>Abra o código abaixo no Arduino IDE, troque a senha do Wi-Fi e o número de torneiras, e grave na placa.</li>
+<li>Conecte o celular no Wi-Fi CHOPP-MEDIDOR e abra http://192.168.4.1.</li>
+<li>Teste com água e procure vazamento antes de pôr pressão de CO₂. Respeite a pressão máxima do sensor.</li>
+<li>Calibre: toque em Começar, sirva 1 litro num copo medidor e digite quantos ml deram. Repita com o chopp, já gelado.</li>
+<li>Lave o sensor junto com a linha em toda limpeza.</li></ol></section>
+<section><h2>No dia do evento</h2><p>Zere o medidor antes de abrir a torneira. No fim, ou quando quiser conferir, digite os litros dele na tela do evento. A placa guarda a contagem mesmo se faltar energia, com perda de até 10 segundos.</p></section>
+<section><div class="top"><h2 style="margin:0">Código da placa</h2><button id="copy" class="p">Copiar código</button></div><pre id="code" tabindex="0">/*
+  Medidor de chopp - ESP32
+  Conta os pulsos do sensor de vazao de cada torneira e mostra os litros
+  numa pagina propria. Nao precisa de internet no evento.
+
+  1. Ligue a placa e conecte o celular no Wi-Fi &quot;CHOPP-MEDIDOR&quot;.
+  2. Abra http://192.168.4.1 no navegador.
+  3. Calibre cada torneira antes do primeiro evento.
+
+  Arduino IDE: instale o pacote &quot;esp32 by Espressif Systems&quot; e escolha a
+  placa &quot;ESP32 Dev Module&quot;. Nao precisa de biblioteca extra.
+*/
+#include &lt;WiFi.h&gt;
+#include &lt;WebServer.h&gt;
+#include &lt;Preferences.h&gt;
+
+// ---------- AJUSTE AQUI ----------
+const int NUM_TORNEIRAS = 1;                    // de 1 a 4
+const char* WIFI_NOME  = &quot;CHOPP-MEDIDOR&quot;;
+const char* WIFI_SENHA = &quot;troque-esta-senha&quot;;   // minimo 8 caracteres
+const float PULSOS_POR_LITRO = 2580.0;          // YF-S401: 2580 | SF800: 5500
+const float VAZAO_MAXIMA = 6.0;                 // L/min. Acima disso e ar ou espuma
+// ---------------------------------
+
+const int PINOS[4] = {27, 26, 25, 33};
+const uint32_t INTERVALO_MS = 250;
+
+struct Torneira {
+  volatile uint32_t pulsos;      // contado pela interrupcao
+  volatile uint32_t ultimoUs;
+  uint32_t lidos;                // ate onde o loop ja leu
+  uint32_t validos;              // pulsos que viram litros
+  uint32_t descartados;          // giro rapido demais: ar ou espuma
+  uint32_t inicioCalibracao;
+  bool calibrando;
+  float ppl;
+};
+
+Torneira torneiras[4];
+WebServer servidor(80);
+Preferences memoria;
+uint32_t ultimaLeitura = 0, ultimaGravacao = 0;
+bool mudou = false;
+
+void IRAM_ATTR contarPulso(void* arg) {
+  Torneira* t = (Torneira*)arg;
+  uint32_t agora = micros();
+  if (agora - t-&gt;ultimoUs &lt; 400) return;        // ruido eletrico
+  t-&gt;ultimoUs = agora;
+  t-&gt;pulsos = t-&gt;pulsos + 1;
+}
+
+float litros(int i) { return torneiras[i].validos / torneiras[i].ppl; }
+
+void gravar() {
+  for (int i = 0; i &lt; NUM_TORNEIRAS; i++) {
+    String n = String(i);
+    memoria.putUInt((&quot;v&quot; + n).c_str(), torneiras[i].validos);
+    memoria.putUInt((&quot;d&quot; + n).c_str(), torneiras[i].descartados);
+    memoria.putFloat((&quot;p&quot; + n).c_str(), torneiras[i].ppl);
+  }
+  mudou = false;
+}
+
+void lerSensores(uint32_t passou) {
+  for (int i = 0; i &lt; NUM_TORNEIRAS; i++) {
+    Torneira&amp; t = torneiras[i];
+    uint32_t total = t.pulsos;
+    uint32_t novos = total - t.lidos;
+    t.lidos = total;
+    if (novos == 0) continue;
+    float litrosPorMinuto = (novos / t.ppl) * (60000.0 / passou);
+    if (t.calibrando || litrosPorMinuto &lt;= VAZAO_MAXIMA) t.validos += novos;
+    else t.descartados += novos;
+    mudou = true;
+  }
+}
+
+const char PAGINA[] PROGMEM = R&quot;HTML(&lt;!DOCTYPE html&gt;&lt;html lang=&quot;pt-BR&quot;&gt;&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&quot;&gt;&lt;title&gt;Medidor de chopp&lt;/title&gt;
+&lt;style&gt;body{margin:0;padding:16px;font:17px sans-serif;background:#ffc21a;color:#35180a}
+section{background:#fff;border-radius:16px;padding:16px;margin:0 0 14px}b{display:block;font-size:52px;line-height:1.1}
+button,input{font:inherit;min-height:44px;border-radius:10px;border:2px solid #35180a;padding:6px 12px;margin:8px 6px 0 0;background:#fff;color:#35180a}
+input{width:110px}small{display:block;margin-top:8px}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;h1&gt;Medidor de chopp&lt;/h1&gt;&lt;div id=&quot;t&quot;&gt;&lt;/div&gt;&lt;p id=&quot;s&quot;&gt;&lt;/p&gt;
+&lt;script&gt;
+let q=null;const el=document.getElementById(&#x27;t&#x27;),st=document.getElementById(&#x27;s&#x27;),f=(n,d)=&gt;n.toFixed(d).replace(&#x27;.&#x27;,&#x27;,&#x27;);
+async function envia(u){try{const r=await fetch(u,{method:&#x27;POST&#x27;});st.textContent=await r.text()}catch(e){st.textContent=&#x27;Sem conexao com a placa&#x27;}le()}
+function zera(i,b){if(q!==i){q=i;b.textContent=&#x27;Toque de novo para zerar&#x27;;return}q=null;b.textContent=&#x27;Zerar&#x27;;envia(&#x27;/zerar?t=&#x27;+i)}
+function fim(i){const v=document.getElementById(&#x27;m&#x27;+i).value.replace(&#x27;,&#x27;,&#x27;.&#x27;);envia(&#x27;/calibrar?t=&#x27;+i+&#x27;&amp;ml=&#x27;+encodeURIComponent(v))}
+async function le(){try{const d=await(await fetch(&#x27;/dados&#x27;)).json();
+if(!el.children.length)el.innerHTML=d.map((x,i)=&gt;&#x27;&lt;section&gt;Torneira &#x27;+(i+1)+&#x27;&lt;b id=&quot;l&#x27;+i+&#x27;&quot;&gt;&lt;/b&gt;&lt;small id=&quot;i&#x27;+i+&#x27;&quot;&gt;&lt;/small&gt;&lt;button onclick=&quot;zera(&#x27;+i+&#x27;,this)&quot;&gt;Zerar&lt;/button&gt;&lt;details&gt;&lt;summary&gt;Calibrar&lt;/summary&gt;&lt;button onclick=&quot;envia(\&#x27;/calibrar?t=&#x27;+i+&#x27;&amp;inicio=1\&#x27;)&quot;&gt;1. Comecar&lt;/button&gt;&lt;br&gt;2. Sirva num copo medidor e digite os ml:&lt;br&gt;&lt;input id=&quot;m&#x27;+i+&#x27;&quot; inputmode=&quot;decimal&quot; placeholder=&quot;1000&quot;&gt;&lt;button onclick=&quot;fim(&#x27;+i+&#x27;)&quot;&gt;3. Salvar&lt;/button&gt;&lt;/details&gt;&lt;/section&gt;&#x27;).join(&#x27;&#x27;);
+d.forEach((x,i)=&gt;{document.getElementById(&#x27;l&#x27;+i).textContent=f(x.litros,2)+&#x27; L&#x27;;document.getElementById(&#x27;i&#x27;+i).textContent=(x.calibrando?&#x27;Calibrando: &#x27;+x.pulsosCal+&#x27; pulsos. &#x27;:&#x27;&#x27;)+f(x.ppl,0)+&#x27; pulsos por litro. Ar ou espuma descartados: &#x27;+f(x.descartado,2)+&#x27; L&#x27;})
+}catch(e){st.textContent=&#x27;Sem conexao com a placa&#x27;}}
+le();setInterval(le,1000)&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;)HTML&quot;;
+
+int torneiraPedida() {
+  if (!servidor.hasArg(&quot;t&quot;)) return -1;
+  int i = servidor.arg(&quot;t&quot;).toInt();
+  return (i &gt;= 0 &amp;&amp; i &lt; NUM_TORNEIRAS) ? i : -1;
+}
+
+void enviarDados() {
+  String j = &quot;[&quot;;
+  for (int i = 0; i &lt; NUM_TORNEIRAS; i++) {
+    Torneira&amp; t = torneiras[i];
+    if (i) j += &quot;,&quot;;
+    j += &quot;{\&quot;litros\&quot;:&quot; + String(litros(i), 3) + &quot;,\&quot;ppl\&quot;:&quot; + String(t.ppl, 1) +
+         &quot;,\&quot;descartado\&quot;:&quot; + String(t.descartados / t.ppl, 3) +
+         &quot;,\&quot;calibrando\&quot;:&quot; + (t.calibrando ? &quot;true&quot; : &quot;false&quot;) +
+         &quot;,\&quot;pulsosCal\&quot;:&quot; + String(t.calibrando ? t.validos - t.inicioCalibracao : 0) + &quot;}&quot;;
+  }
+  servidor.send(200, &quot;application/json&quot;, j + &quot;]&quot;);
+}
+
+void zerar() {
+  int i = torneiraPedida();
+  if (i &lt; 0) { servidor.send(400, &quot;text/plain&quot;, &quot;Torneira invalida&quot;); return; }
+  torneiras[i].validos = 0;
+  torneiras[i].descartados = 0;
+  torneiras[i].calibrando = false;
+  gravar();
+  servidor.send(200, &quot;text/plain&quot;, &quot;Torneira zerada&quot;);
+}
+
+void calibrar() {
+  int i = torneiraPedida();
+  if (i &lt; 0) { servidor.send(400, &quot;text/plain&quot;, &quot;Torneira invalida&quot;); return; }
+  Torneira&amp; t = torneiras[i];
+  if (servidor.hasArg(&quot;inicio&quot;)) {
+    t.inicioCalibracao = t.validos;
+    t.calibrando = true;
+    servidor.send(200, &quot;text/plain&quot;, &quot;Sirva agora e meca o volume&quot;);
+    return;
+  }
+  float ml = servidor.arg(&quot;ml&quot;).toFloat();
+  uint32_t contados = t.validos - t.inicioCalibracao;
+  if (!t.calibrando || ml &lt; 100 || contados &lt; 50) {
+    servidor.send(400, &quot;text/plain&quot;, &quot;Comece a calibracao e sirva pelo menos 100 ml&quot;);
+    return;
+  }
+  float antes = t.inicioCalibracao / t.ppl;     // litros ja medidos continuam valendo
+  t.ppl = contados / (ml / 1000.0);
+  t.validos = (uint32_t)(antes * t.ppl);        // o chopp da calibracao nao entra na conta
+  t.calibrando = false;
+  gravar();
+  servidor.send(200, &quot;text/plain&quot;, &quot;Calibrado: &quot; + String(t.ppl, 0) + &quot; pulsos por litro&quot;);
+}
+
+void setup() {
+  Serial.begin(115200);
+  memoria.begin(&quot;chopp&quot;, false);
+  for (int i = 0; i &lt; NUM_TORNEIRAS; i++) {
+    String n = String(i);
+    torneiras[i].validos = memoria.getUInt((&quot;v&quot; + n).c_str(), 0);
+    torneiras[i].descartados = memoria.getUInt((&quot;d&quot; + n).c_str(), 0);
+    torneiras[i].ppl = memoria.getFloat((&quot;p&quot; + n).c_str(), PULSOS_POR_LITRO);
+    pinMode(PINOS[i], INPUT);
+    attachInterruptArg(digitalPinToInterrupt(PINOS[i]), contarPulso, &amp;torneiras[i], RISING);
+  }
+  WiFi.mode(WIFI_AP);
+  WiFi.softAP(WIFI_NOME, WIFI_SENHA);
+  servidor.on(&quot;/&quot;, HTTP_GET, []() { servidor.send_P(200, &quot;text/html&quot;, PAGINA); });
+  servidor.on(&quot;/dados&quot;, HTTP_GET, enviarDados);
+  servidor.on(&quot;/zerar&quot;, HTTP_POST, zerar);
+  servidor.on(&quot;/calibrar&quot;, HTTP_POST, calibrar);
+  servidor.begin();
+  Serial.println(WiFi.softAPIP());
+}
+
+void loop() {
+  servidor.handleClient();
+  uint32_t agora = millis();
+  if (agora - ultimaLeitura &gt;= INTERVALO_MS) {
+    lerSensores(agora - ultimaLeitura);
+    ultimaLeitura = agora;
+  }
+  if (mudou &amp;&amp; agora - ultimaGravacao &gt;= 10000) {  // sobrevive a queda de energia
+    gravar();
+    ultimaGravacao = agora;
+  }
+}
+</pre></section>
+</div></main>
+<footer class="w mut" style="padding-block:0 28px">Os eventos ficam salvos só neste navegador. Em outro aparelho o app começa vazio.</footer>
+<dialog id="dlg" aria-label="Dados do evento"></dialog>
+<script>
+// Guarda os eventos neste navegador (localStorage), no lugar do banco de dados.
+{
+const K='chopp-eventos',ls=()=>{try{return JSON.parse(localStorage.getItem(K))||{}}catch{return{}}},clone=x=>JSON.parse(JSON.stringify(x));
+let avisa=()=>{};
+const obj=x=>x&&typeof x==='object'&&!Array.isArray(x),junta=(a,b)=>{for(const k in b)a[k]=obj(b[k])?junta(obj(a[k])?a[k]:{},b[k]):b[k];return a};
+const grava=async f=>{const s=ls();f(s);localStorage.setItem(K,JSON.stringify(s));avisa()};
+const db={doc:p=>{const id=p.split('/')[1];return{set:d=>grava(s=>{s[id]=clone(d)}),update:d=>grava(s=>{if(!s[id])throw{code:'invalid_argument'};junta(s[id],clone(d))}),delete:()=>grava(s=>{delete s[id]})}},
+collection:()=>({onSnapshot:f=>{avisa=()=>{const s=ls();f({metadata:{fromCache:false},docs:Object.keys(s).map(id=>({id,data:()=>s[id]}))})};avisa();addEventListener('storage',e=>{if(e.key===K)avisa()})}})};
+window.claude={use:async n=>n==='db'?db:null};
+}
+</script>
+<script>
+{
+const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const num=s=>{s=String(s??'').trim().replace(/[^\d.,-]/g,'');if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');const n=parseFloat(s);return isFinite(n)&&n>0?n:0};
+const f=(n,d=0)=>(+n||0).toLocaleString('pt-BR',{maximumFractionDigits:d}),R=n=>(+n||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const iv=n=>n?String(n).replace('.',','):'',uid=()=>Math.random().toString(36).slice(2,9);
+const today=()=>{const d=new Date();return[d.getFullYear(),d.getMonth()+1,d.getDate()].map(x=>String(x).padStart(2,'0')).join('-')};
+const dt=s=>/^\d{4}-\d\d-\d\d$/.test(s)?s.split('-').reverse().join('/'):'sem data';
+const plus=(d,k)=>{if(!/^\d{4}-\d\d-\d\d$/.test(d))return'';const[y,m,x]=d.split('-').map(Number),t=new Date(y,m-1,x+k);return[t.getFullYear(),t.getMonth()+1,t.getDate()].map(v=>String(v).padStart(2,'0')).join('-')};
+const split=(n,k)=>Array.from({length:k},(_,i)=>Math.floor(n/k)+(i<n%k?1:0));
+const ls={g(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},s(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const FO='<svg class="foam" viewBox="0 0 1200 34" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 34V18q30 -22 60 0q40 -14 80 0q30 -20 60 0q30 -22 60 0q40 -14 80 0q30 -20 60 0q30 -22 60 0q40 -14 80 0q30 -20 60 0q30 -22 60 0q40 -14 80 0q30 -20 60 0q30 -22 60 0q40 -14 80 0q30 -20 60 0q30 -22 60 0q40 -14 80 0q30 -20 60 0V34Z"/></svg>';
+let dev=ls.g('chopp-dev','');if(!dev){dev='d'+uid();ls.s('chopp-dev',dev)}
+let evs={},demo=null,db=null,state='wait',cur=ls.g('chopp-cur',''),mine=ls.g('chopp-mine',{}),D=null,arm='',note='';
+let F={people:'',days:'1',hours:'5',lpp:'',safe:'15',sizes:[30,50]};
+const all=()=>demo||evs,list=()=>Object.values(all()).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+
+for(const k in mine)if(!mine[k].d)delete mine[k];
+// contas de um evento
+const arr=x=>Array.isArray(x)?x:[];
+// eventos antigos tinham um copo por torneira e um só valor de custos
+const sizes=t=>Array.isArray(t.sizes)?t.sizes:[{id:t.id,ml:+t.cup||0,price:+t.price||0,cc:0}];
+const costs=ev=>Array.isArray(ev.costs)?ev.costs:+ev.extra?[{id:'x',name:'Outros custos',v:+ev.extra}]:[];
+const unit=(z,bl)=>{const beer=bl*z.ml/1000,cup=z.price-z.cc-beer;return{beer,cup,litre:z.ml?cup/z.ml*1000:0}};
+const dp=ev=>Array.isArray(ev.dp)&&ev.dp.length?ev.dp:[ev.people],nd=ev=>dp(ev).length,key=(id,k)=>k?id+'~'+(k+1):id;
+const span=ev=>nd(ev)>1?`${dt(ev.date).slice(0,5)} a ${dt(plus(ev.date,nd(ev)-1))}, ${nd(ev)} dias`:dt(ev.date);
+let pickDay={};
+// até as 6h da manhã ainda conta como o dia anterior
+function dayOf(ev){if(pickDay[ev.id]!=null)return Math.min(pickDay[ev.id],nd(ev)-1);const n=new Date(Date.now()-216e5),t=[n.getFullYear(),n.getMonth()+1,n.getDate()].map(v=>String(v).padStart(2,'0')).join('-');for(let k=nd(ev)-1;k>0;k--)if(ev.date&&plus(ev.date,k)<=t)return k;return 0}
+const cups=(ev,t)=>dp(ev).reduce((s,_,k)=>s+cnt(ev,key(t,k)),0);
+function cnt(ev,t){let n=0;const c=ev.counts||{};for(const d in c)if(d!==dev||demo||!mine[ev.id])n+=+c[d]?.[t]||0;if(!demo&&mine[ev.id])n+=+mine[ev.id].c[t]||0;return Math.max(0,n)}
+// parte do barril (em % dos litros) que vai para cada tamanho de copo
+const lossP=ev=>ev.lp==null?10:Math.min(90,+ev.lp||0);
+function mix(ev,t){const zs=sizes(t).filter(z=>z.ml>0),m=ev.mix?.[t.id]||{},w=zs.map(z=>Math.max(0,+m[z.id]||0)),T=w.reduce((a,b)=>a+b,0),o={};if(!zs.length)return o;
+  const ps=T?w.map(x=>Math.round(x/T*100)):split(100,zs.length);ps[ps.indexOf(Math.max(...ps))]+=100-ps.reduce((a,b)=>a+b,0);zs.forEach((z,i)=>o[z.id]=ps[i]);return o}
+function remix(m,id,v){v=Math.max(0,Math.min(100,Math.round(v)));const o={...m},ks=Object.keys(m).filter(k=>k!==id);if(!ks.length)return{[id]:100};const T=ks.reduce((s,k)=>s+m[k],0),rest=100-v,even=split(rest,ks.length);let left=rest;
+  ks.forEach((k,i)=>{o[k]=i===ks.length-1?left:T?Math.min(left,Math.round(m[k]/T*rest)):even[i];left-=o[k]});o[id]=v;return o}
+function goal(ev,c){const o={rev:0,cc:0,rows:[]};for(const x of c.taps){const L=(x.taken-x.back)*(1-lossP(ev)/100),m=mix(ev,x.t);for(const y of x.zs.filter(y=>y.z.ml>0)){const l=L*m[y.z.id]/100,n=Math.floor(l*1000/y.z.ml+1e-6);o.rows.push({x,z:y.z,sold:y.n,p:m[y.z.id],l,n});o.rev+=n*y.z.price;o.cc+=n*y.z.cc}}o.profit=o.rev-o.cc-c.cost-c.extra;return o}
+function calc(ev){
+  const o={taken:0,served:0,sold:0,cups:0,rev:0,cost:0,back:0,ccost:0,extra:costs(ev).reduce((s,k)=>s+(+k.v||0),0),est:false,taps:[],loss:0};
+  for(const t of arr(ev.taps)){
+    const ks=arr(ev.kegs).filter(k=>k.tap===t.id),taken=ks.reduce((s,k)=>s+k.n*k.l,0),back=ks.reduce((s,k)=>s+Math.min(k.back||0,k.n)*k.l,0);
+    const cost=ks.reduce((s,k)=>s+(k.n-Math.min(k.back||0,k.n))*k.cost,0),all=ks.reduce((s,k)=>s+k.n*k.cost,0),bl=taken?all/taken:0;
+    const zs=sizes(t).map(z=>({z,n:cups(ev,z.id),u:unit(z,bl)})),c=zs.reduce((s,y)=>s+y.n,0),sold=zs.reduce((s,y)=>s+y.n*y.z.ml/1000,0),meter=+ev.meters?.[t.id]||0;
+    const served=meter||sold;let rev=zs.reduce((s,y)=>s+y.n*y.z.price,0),ccost=zs.reduce((s,y)=>s+y.n*y.z.cc,0),est=false;
+    const ok=zs.filter(y=>y.z.ml);
+    if(!c&&meter&&ok.length){const g=k=>meter*(1-lossP(ev)/100)*1000*ok.reduce((s,y)=>s+y.z[k]/y.z.ml,0)/ok.length;rev=g('price');ccost=g('cc');est=true}
+    const x={t,taken,back,cost,cups:c,zs,bl,sold,meter,served,rev,ccost,est,left:Math.max(0,taken-served),loss:meter&&c?Math.max(0,meter-sold):0,odd:meter&&c&&meter<sold*.97,over:taken&&served>taken*1.03};
+    o.taps.push(x);for(const k of['taken','back','cost','cups','sold','served','rev','ccost','loss'])o[k]+=x[k];o.est||=est}
+  o.left=Math.max(0,o.taken-o.served);o.spent=o.cost+o.ccost+o.extra;o.profit=o.rev-o.spent;o.lpp=ev.people?o.served/ev.people:0;o.out=o.taken>0&&o.left<o.taken*.05;return o}
+function rateOf(hs){const pt=hs.reduce((s,h)=>s+h.e.people*h.e.hours,0);return pt?hs.reduce((s,h)=>s+h.c.served,0)/pt:0}
+const hist=()=>list().filter(e=>e.done&&e.people>0&&e.hours>0).map(e=>({e,c:calc(e)})).filter(h=>h.c.served>0);
+// menor sobra possível; em empate, menos barris
+function pick(need,sizes){sizes=sizes.filter(s=>s>0);need=Math.ceil(need);if(!sizes.length||need<=0||need>20000)return[];
+  const M=need+Math.max(...sizes),b=Array(M+1).fill(null);b[0]={n:0};
+  for(let i=1;i<=M;i++)for(const s of sizes)if(i>=s&&b[i-s]&&(!b[i]||b[i-s].n+1<b[i].n))b[i]={n:b[i-s].n+1,s};
+  for(let i=need;i<=M;i++)if(b[i]){const r=[];for(let j=i;j>0;j-=b[j].s)r.push(b[j].s);return r.sort((a,b)=>b-a)}return[]}
+function plan(){const hs=hist(),r=rateOf(hs),p=num(F.people),h=num(F.hours),auto=r?r*h:1.5,l=num(F.lpp)||auto,exp=p*l,need=exp*(1+num(F.safe)/100),ks=pick(need,F.sizes);
+  const sv=hs.reduce((s,x)=>s+x.c.served,0),rv=hs.reduce((s,x)=>s+x.c.rev,0);return{hs,r,p,h,auto,l,exp,need,ks,tot:ks.reduce((a,b)=>a+b,0),rev:sv?rv/sv*exp:0}}
+
+function keg(p,label){p=Math.max(0,Math.min(1,p));const y=128-112*p,i='k'+uid();
+return`<svg viewBox="0 0 100 144" role="img" aria-label="${E(label)}"><clipPath id="${i}"><rect x="10" y="14" width="80" height="116" rx="14"/></clipPath><g clip-path="url(#${i})"><path fill="#cbd1d4" d="M0 0h100v144H0z"/><path fill="#f5a300" d="M0 ${y}h100v144H0z"/>${p>0?`<path fill="#fff" d="M0 ${y-7}q12-7 25 0t25 0t25 0t25 0v11H0z"/>`:''}<path d="M10 14h16v116H10z" fill="#fff" opacity=".35"/><path d="M74 14h16v116H74z" fill="#35180a" opacity=".18"/></g><g fill="none" stroke="#35180a" stroke-width="4"><rect x="10" y="14" width="80" height="116" rx="14"/><path d="M10 48h80M10 98h80M40 14V5h20v9"/></g></svg>`}
+
+const tab=()=>({'#previsao':1,'#historico':2,'#medidor':3})[location.hash]||0;
+function divide(ev,c){if(!c.taken)return'<section><h2>Divisão do barril</h2><p>Cadastre os barris em Editar para ver quantos copos de cada tamanho eles rendem.</p></section>';const g=goal(ev,c);
+  return`<section><h2>Divisão do barril</h2><p>Escolha quanto do chopp vai para cada tamanho de copo. Mudou um, os outros se ajustam para fechar 100%.</p>${c.taps.filter(x=>x.taken).map(x=>`<div class="it dv"><div class="row" style="justify-content:space-between"><h3>${E(x.t.name)}</h3><span>${f(x.taken-x.back)} L em barris</span></div>${g.rows.filter(y=>y.x===x).map(y=>{const j=E(x.t.id+'|'+y.z.id),d=y.n-y.sold;return`<div class="h"><div class="row"><label for="x-${j}"><b>Copo de ${f(y.z.ml)} ml</b></label><span class="row" style="flex-wrap:nowrap"><input class="in n" style="width:76px" id="x-${j}" data-x="${j}" inputmode="numeric" autocomplete="off" value="${y.p}">%</span></div><div class="bar" aria-hidden="true"><i style="width:${y.p}%"></i></div><span><b>Rende ${f(y.n)} ${y.n===1?'copo':'copos'}</b> (${f(y.l,1)} L), ${R(y.n*y.z.price)} em vendas. ${y.sold?`Já saíram ${f(y.sold)}, ${d>=0?`faltam ${f(d)}`:`${f(-d)} além do previsto`}.`:''}</span></div>`}).join('')}</div>`).join('')}
+<div class="g" style="align-items:end"><label>Perda com espuma em %<input class="in" id="lp" data-lp="1" inputmode="decimal" autocomplete="off" value="${lossP(ev)?iv(lossP(ev)):'0'}"></label><div><span class="big" style="font-size:30px;display:block">${R(g.rev)}</span>entra se vender tudo</div><div><span class="big" style="font-size:30px;display:block">${R(g.profit)}</span>${g.profit<0?'de prejuízo mesmo assim':'de lucro se vender tudo'}</div></div></section>`}
+function daily(ev){const ds=dp(ev).map((p,k)=>{let n=0,l=0,v=0;for(const t of arr(ev.taps))for(const z of sizes(t)){const q=cnt(ev,key(z.id,k));n+=q;l+=q*z.ml/1000;v+=q*z.price}return{p,k,n,l,v}}),m=Math.max(...ds.map(d=>d.l),.001);
+  return`<section><h2>Dia a dia</h2><p>Digite quantos copos saíram em cada dia. A conta muda na hora.</p>${ds.map(d=>`<div class="h"><div class="row"><h3>Dia ${d.k+1}${ev.date?', '+dt(plus(ev.date,d.k)).slice(0,5):''}</h3><b>${R(d.v)} em vendas</b></div><div class="bar" aria-hidden="true"><i style="width:${d.l/m*100}%"></i></div><span>${f(d.p)} pessoas esperadas. ${f(d.n)} ${d.n===1?'copo':'copos'}, ${f(d.l,1)} L.</span><div class="dq">${arr(ev.taps).flatMap(t=>sizes(t).map(z=>{const j=E(key(z.id,d.k));return`<label>${E(t.name)} ${f(z.ml)} ml<input class="in n" id="w-${j}" data-q="${j}" inputmode="numeric" autocomplete="off" value="${cnt(ev,key(z.id,d.k))}"></label>`})).join('')}</div></div>`).join('')}</section>`}
+function worth(c){const ys=c.taps.flatMap(x=>x.zs.map(y=>({...y,x})));if(!ys.length)return'';const top=Math.max(...ys.map(y=>y.u.litre)),nb=c.taps.some(x=>!x.bl);
+  return`<section><h2>Qual copo vale mais a pena</h2><p>O que sobra depois de pagar o chopp e o copo. Por litro é a comparação justa, porque o barril é o mesmo.${nb?' Falta o custo do barril em alguma torneira, então ali a sobra está maior que a real.':''}</p>${ys.sort((a,b)=>b.u.litre-a.u.litre).map(y=>`<div class="h"><div class="row"><h3>${E(y.x.t.name)}, ${f(y.z.ml)} ml a ${R(y.z.price)}</h3><b>${R(y.u.litre)} por litro</b></div><div class="bar" aria-hidden="true"><i style="width:${top>0?Math.max(0,y.u.litre/top*100):0}%"></i></div><span>Sobram ${R(y.u.cup)} por copo: ${R(y.z.price)} menos ${R(y.u.beer)} de chopp e ${R(y.z.cc)} do copo.</span></div>`).join('')}</section>`}
+function vEvento(){
+  const L=list(),ev=all()[cur]||L.find(e=>!e.done)||L[0];
+  if(!ev)return`<div class="hero"><div class="w" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(90px,170px);gap:24px;align-items:center"><div><h1>${state==='wait'?'Abrindo seus eventos':'Seu primeiro evento'}</h1><p style="margin:12px 0 18px">Diga quantos barris vai levar e o preço do copo. O app mostra quanto saiu, quanto você ganhou e quantos barris levar no próximo.</p><div class="row"><button class="p" data-a="new" ${state==='ok'?'':'disabled'}>Criar evento</button><button data-a="demo">Ver um exemplo</button></div></div>${keg(.72,'Barril de chopp')}</div></div>${FO}`;
+  const c=calc(ev),N=nd(ev),dy=dayOf(ev);
+  return`<div class="hero"><div class="w"><div class="top"><select id="sel" aria-label="Escolher evento">${L.map(e=>`<option value="${E(e.id)}" ${e===ev?'selected':''}>${E(e.name)} · ${dt(e.date)}</option>`).join('')}</select><div class="row"><button data-a="edit">Editar</button><button data-a="new">Novo evento</button></div></div>
+<h1>${E(ev.name)}</h1><p style="margin:6px 0 0">${span(ev)}, ${f(ev.people)} pessoas, ${f(ev.hours,1)} horas${nd(ev)>1?` por dia (${f(ev.hours*nd(ev),1)} no total)`:''}${ev.done?'. Encerrado':''}</p>
+<div class="k"><div><span class="big">${R(c.profit)}</span>${c.profit<0?'falta para pagar os custos':'de lucro'}${c.est?' (estimado)':''}</div><div><span class="big">${f(c.served,1)} L</span>servidos</div><div><span class="big">${f(c.left,1)} L</span>${c.taken?'restam de '+f(c.taken):'cadastre os barris'}</div></div></div></div>${FO}
+<div class="w b">${N>1?`<section><h2>Contando o dia ${dy+1}</h2><div class="row" role="group" aria-label="Escolher o dia">${dp(ev).map((_,k)=>`<button id="dy-${k}" data-a="day" data-k="${k}" ${k===dy?'class="p" aria-pressed="true"':'aria-pressed="false"'}>Dia ${k+1}${ev.date?', '+dt(plus(ev.date,k)).slice(0,5):''}</button>`).join('')}</div></section>`:''}<section class="taps">${c.taps.map(x=>{const t=x.t,i=E(t.id);return`<div class="tap">${keg(x.taken?x.left/x.taken:0,'Restam '+f(x.left,1)+' litros')}<div><h3>${E(t.name)}</h3><span class="mut">Restam ${f(x.left,1)} L</span></div><div class="m">${x.zs.map(({z})=>{const n=cnt(ev,key(z.id,dy)),j=E(key(z.id,dy)),d=E(t.name+' '+z.ml+' ml');return`<div class="cnt"><span><b>${f(z.ml)} ml</b><br>${R(z.price)}</span><button data-a="cup" data-t="${j}" data-n="-1" id="m-${j}" aria-label="Tirar um copo: ${d}">−</button><input class="in n" id="q-${j}" data-q="${j}" inputmode="numeric" autocomplete="off" aria-label="Quantidade de copos: ${d}" value="${n}"><button class="p" data-a="cup" data-t="${j}" data-n="1" id="p-${j}" aria-label="Somar um copo: ${d}">+</button></div>`}).join('')}</div>
+<label class="m">Litros no medidor <small>${demo?'(simulado, acompanha os copos)':N>1?'(soma de todos os dias, sem zerar)':'(deixe vazio se ainda não tem)'}</small><input class="in" id="mt-${i}" data-m="${i}" inputmode="decimal" autocomplete="off" value="${iv(x.meter)}"></label>${x.odd?'<p class="warn m">O medidor marca menos do que os copos contados. Confira a contagem e a calibração.</p>':''}${x.over?'<p class="warn m">Saiu mais chopp do que foi levado. Confira os barris e a contagem.</p>':''}</div>`}).join('')}</section>
+${divide(ev,c)}<section><div class="top" style="max-width:620px"><h2 style="margin:0">A conta</h2><button data-a="edit">Editar custos e preços</button></div><dl>${c.est?`<dt>Venda estimada pelo medidor, com ${f(lossP(ev))}% de perda</dt><dd>${R(c.rev)}</dd>`:c.taps.flatMap(x=>x.zs.filter(y=>y.n||x.zs.length===1).map(y=>`<dt>${E(x.t.name)}: ${f(y.n)} ${y.n===1?"copo":"copos"} de ${f(y.z.ml)} ml × ${R(y.z.price)}</dt><dd>${R(y.n*y.z.price)}</dd>`)).join('')}<dt class="tot">Entrou</dt><dd class="tot">${R(c.rev)}</dd><dt>Barris</dt><dd>${R(c.cost)}</dd><dt>Copos descartáveis</dt><dd>${R(c.ccost)}</dd>${costs(ev).map(k=>`<dt>${E(k.name)}</dt><dd>${R(k.v)}</dd>`).join('')}<dt class="tot">Saiu</dt><dd class="tot">−${R(c.spent)}</dd><dt class="tot">Lucro</dt><dd class="tot">${R(c.profit)}</dd></dl>${c.loss?`<p style="margin-top:12px">Espuma, brinde ou copo não contado: ${f(c.loss,1)} L (${f(c.loss/c.served*100)}%).</p>`:''}<p class="mut" style="margin-top:10px">O barril entra inteiro na conta assim que é levado. Se voltar fechado e o fornecedor aceitar, marque em Editar.</p></section>
+${N>1?daily(ev):''}${worth(c)}<div class="row"><button class="p" data-a="done">${ev.done?'Reabrir evento':'Encerrar evento'}</button><button class="q" data-a="del">${arm===ev.id?'Toque de novo para apagar':'Apagar evento'}</button></div></div>`}
+
+const fd=()=>Math.min(15,Math.max(1,Math.floor(num(F.days))||1));
+function res(){const p=plan();if(!p.p)return'<h1>Quantos barris levar?</h1><p style="margin-top:10px">Preencha o público abaixo.</p>';if(!p.ks.length)return'<h1>Escolha um tamanho de barril</h1><p style="margin-top:10px">Confira também se o público está certo.</p>';
+  const g={};p.ks.forEach(s=>g[s]=(g[s]||0)+1);const G=Object.entries(g).sort((a,b)=>b[0]-a[0]);
+  return`<h1>Leve ${p.ks.length===1?'1 barril':f(p.ks.length)+' barris'}</h1><div class="kegs">${p.ks.length<=12?p.ks.map(s=>`<figure>${keg(1,'Barril de '+s+' litros')}${s} L</figure>`).join(''):G.map(([s,n])=>`<figure>${keg(1,'Barris de '+s+' litros')}${n} × ${s} L</figure>`).join('')}</div>
+<p style="margin:0"><b>${G.map(([s,n])=>n+' de '+s+' L').join(' e ')}, total ${f(p.tot)} L.</b> ${f(p.p)} pessoas × ${f(p.l,2)} L = ${f(p.exp)} L, mais ${f(num(F.safe))}% de folga = ${f(p.need)} L.${fd()>1?` São ${fd()} dias de ${f(p.h,1)} horas, ${f(p.h*fd(),1)} horas no total. Dá perto de ${f(p.p/fd())} pessoas e ${f(p.need/fd())} L por dia.`:''}${p.rev?` Venda esperada: ${R(p.rev)}.`:''}</p>`}
+function basis(){const p=plan();return p.hs.length?`Pela média de ${p.hs.length===1?'1 evento encerrado':p.hs.length+' eventos encerrados'}: ${f(p.r,2)} L por pessoa por hora.${p.hs.some(h=>h.c.out)?' Em algum deles o chopp quase acabou, então a procura pode ter sido maior.':''}`:'Você ainda não tem evento encerrado, então o ponto de partida é 1,5 L por pessoa, meio da faixa de 1 a 2 L que se usa para festas. Em venda aberta na rua, nem todo mundo bebe: use um número menor.'}
+function vPrev(){const p=plan();return`<div class="hero"><div class="w" id="res">${res()}</div></div>${FO}<div class="w b"><section><h2>Como vai ser o evento</h2><div class="g"><label>Público total<input class="in" id="fp" data-f="people" inputmode="numeric" value="${E(F.people)}"></label><label>Quantos dias<input class="in" id="fd" data-f="days" inputmode="numeric" value="${E(F.days||1)}"></label><label>Horas por dia<input class="in" id="fh" data-f="hours" inputmode="decimal" value="${E(F.hours)}"></label><label>Litros por pessoa<input class="in" id="fl" data-f="lpp" inputmode="decimal" placeholder="${f(p.auto,2)}" value="${E(F.lpp)}"></label><label>Folga em %<input class="in" id="fs" data-f="safe" inputmode="decimal" value="${E(F.safe)}"></label></div>
+<p class="mut" id="bas" style="margin-top:12px">${basis()}</p><div>Barris que o fornecedor tem:<br>${[10,20,30,50].map(s=>`<label class="chk"><input type="checkbox" id="sz${s}" data-s="${s}" ${F.sizes.includes(s)?'checked':''}>${s} L</label>`).join('')}</div></section><div><button class="p" data-a="use" ${demo||state==='ok'?'':'disabled'}>Criar evento com esses barris</button></div></div>`}
+
+function vHist(){const L=list().filter(e=>e.done),cs=L.map(e=>({e,c:calc(e)}));
+  if(!L.length)return`<div class="hero"><div class="w"><h1>Nenhum evento encerrado</h1><p style="margin-top:10px">Quando você encerra um evento, ele aparece aqui e passa a valer na previsão de barris.</p>${demo?'':'<button data-a="demo">Ver um exemplo</button>'}</div></div>${FO}`;
+  const s=k=>cs.reduce((a,x)=>a+x.c[k],0);
+  return`<div class="hero"><div class="w"><h1>${L.length===1?'1 evento encerrado':L.length+' eventos encerrados'}</h1><div class="k"><div><span class="big">${R(s('profit'))}</span>de lucro somado</div><div><span class="big">${f(s('served'))} L</span>servidos</div><div><span class="big">${f(s('taken')?s('served')/s('taken')*100:0)}%</span>do chopp levado saiu</div></div></div></div>${FO}<div class="w b"><section>${cs.map(({e,c})=>`<div class="h"><div class="row"><h3>${E(e.name)}</h3><b>${R(c.profit)}${c.est?' (estimado)':''}</b></div><div class="bar" role="img" aria-label="Saíram ${f(c.served)} de ${f(c.taken)} litros"><i style="width:${c.taken?Math.min(100,c.served/c.taken*100):0}%"></i></div><div class="row"><span>${span(e)}, ${f(e.people)} pessoas. Saíram ${f(c.served)} de ${f(c.taken)} L${e.people?', '+f(c.lpp,2)+' L por pessoa':''}.${c.out?' Quase acabou.':''}</span><button class="q" data-a="open" data-id="${E(e.id)}">Abrir</button></div></div>`).join('')}</section></div>`}
+
+let down=0,pend=false;
+const hold=()=>{clearTimeout(down);down=setTimeout(()=>free(),1500)},free=()=>{clearTimeout(down);down=0;if(pend){pend=false;render()}},soon=()=>{if(down){clearTimeout(down);down=setTimeout(free,40)}};
+for(const e of['pointerdown','mousedown'])addEventListener(e,hold,true);for(const e of['pointerup','pointercancel','mouseup'])addEventListener(e,soon,true);
+addEventListener('click',()=>{clearTimeout(down);down=0;if(pend)setTimeout(free)},true);
+addEventListener('focusin',e=>{if(e.target.matches?.('[data-q],[data-x]'))e.target.select()});
+function render(){
+  if(down){pend=true;return}
+  const t=tab(),a=document.activeElement,k=a&&$('v').contains(a)&&a.id?{id:a.id,v:a.tagName==='INPUT'&&a.type!=='checkbox'?a.value:null,s:a.selectionStart}:null;
+  document.querySelectorAll('nav a').forEach((x,i)=>i===t?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));
+  $('med').hidden=t!==3;$('v').hidden=t===3;if(t<3)$('v').innerHTML=[vEvento,vPrev,vHist][t]();
+  if(k&&$(k.id)){const n=$(k.id);if(k.v!==null)n.value=k.v;n.focus({preventScroll:true});if(k.v!==null)try{n.setSelectionRange(k.s,k.s)}catch{}}
+  msg()}
+function msg(){$('msg').innerHTML=demo?'<p class="warn" style="max-width:none">Exemplo: nada é salvo. <button data-a="undemo" style="margin-left:8px;color:var(--ink)">Sair do exemplo</button></p>':note?`<p class="warn">${E(note)}</p>`:''}
+const say=s=>{note=s;msg()};
+
+// gravação: uma por vez em cada evento
+const q={};
+function put(id,fn){return q[id]=(q[id]||Promise.resolve()).then(fn)}
+function fail(e){say(e?.code==='invalid_argument'?'Você só pode ver estes dados. Peça ao dono permissão para editar.':e?.code==='quota_exceeded'?'O espaço do app acabou. Apague eventos antigos.':'Não consegui salvar. Confira a internet e tente de novo.')}
+async function patch(id,p){const o=all()[id];if(!o)return;all()[id]={...o,...p};render();if(demo)return;
+  try{await put(id,()=>db.doc('events/'+id).update(p));if(note.startsWith('Não consegui'))say('')}catch(e){q[id]=null;fail(e)}}
+async function create(ev){all()[ev.id]=ev;cur=ev.id;if(!demo)ls.s('chopp-cur',cur);location.hash='evento';render();if(demo)return true;
+  try{await put(ev.id,()=>db.doc('events/'+ev.id).set(ev));return true}catch(e){q[ev.id]=null;delete evs[ev.id];render();fail(e);return false}}
+let tm=0;
+function cup(ev,t,n){
+  if(demo){const c=structuredClone(ev.counts||{});c.x??={};if(cnt(ev,t)+n<0)return;c.x[t]=(c.x[t]||0)+n;const e={...ev,counts:c};const x=arr(e.taps).find(x=>sizes(x).some(z=>z.id===t.split('~')[0]));if(x)e.meters={...e.meters,[x.id]:Math.round(sizes(x).reduce((s,z)=>s+cups(e,z.id)*z.ml/1000,0)*10.8)/10};demo[ev.id]=e;return render()}
+  if(cnt(ev,t)+n<0)return;const m=mine[ev.id]??={c:{...(ev.counts?.[dev]||{})},d:0};m.c[t]=(m.c[t]||0)+n;m.d=1;m.r=(m.r||0)+1;ls.s('chopp-mine',mine);render();clearTimeout(tm);tm=setTimeout(flush,900)}
+let busy=false;
+async function flush(){if(!db||busy)return;busy=true;clearTimeout(tm);
+  for(const id in mine){const m=mine[id];if(!m.d)continue;if(!evs[id])continue;const r=m.r;
+    try{await put(id,()=>db.doc('events/'+id).update({counts:{[dev]:{...m.c}}}));if(m.r===r){if(evs[id])evs[id]={...evs[id],counts:{...evs[id].counts,[dev]:{...m.c}}};delete mine[id]}if(note.startsWith('Sem conexão')||note.startsWith('Não consegui'))say('')}
+    catch(e){q[id]=null;if(e?.code==='invalid_argument')fail(e);else say('Sem conexão. Os copos estão guardados neste aparelho e vou tentar de novo.')}}
+  ls.s('chopp-mine',mine);busy=false;if(Object.values(mine).some(m=>m.d))tm=setTimeout(flush,8000)}
+
+// formulário
+const zz=(ml='')=>({id:uid(),ml:iv(ml),price:'',cc:''}),tf=t=>({id:t.id,name:t.name,sizes:sizes(t).map(z=>({id:z.id,ml:iv(z.ml),price:iv(z.price),cc:iv(z.cc)}))});
+const sold=id=>D.id?cups(all()[D.id]||{},id):0;
+const blank=()=>{const l=list()[0];return{id:'',name:'',date:today(),nd:'1',dp:[],people:'',hours:'5',costs:l&&costs(l).length?costs(l).map(k=>({id:uid(),name:k.name,v:''})):['Gasolina','Gelo','Taxa do local','Ajudante'].map(name=>({id:uid(),name,v:''})),taps:l?arr(l.taps).map(tf):[{id:uid(),name:'Pilsen',sizes:[300,400,500].map(m=>zz(m))}],kegs:[]}};
+const kk=(tap,l=50,n=1,cost='')=>({id:uid(),tap,l:iv(l),n:iv(n),cost:iv(cost),back:''});
+function openForm(d){D=d;if(!D.kegs.length)D.kegs=[kk(D.taps[0].id)];form();if(!$('dlg').open)$('dlg').showModal()}
+const I=(p,l,m='decimal',h='')=>{const v=p.split('.').reduce((o,k)=>o?.[k],D);return`<label>${l}<input class="in" id="d-${p.replace(/\./g,'-')}" data-d="${p}" ${m==='date'?'type="date"':m==='text'?'':`inputmode="${m}"`} autocomplete="off" value="${E(v)}" placeholder="${h}"></label>`};
+function hint(t,z){const ks=D.kegs.filter(k=>k.tap===t.id),L=ks.reduce((s,k)=>s+num(k.n)*num(k.l),0),bl=L?ks.reduce((s,k)=>s+num(k.n)*num(k.cost),0)/L:0,y={ml:num(z.ml),price:num(z.price),cc:num(z.cc)};if(!y.ml||!y.price)return'Sem preço, não aparece na venda.';const u=unit(y,bl);return bl?`Sobram ${R(u.cup)} por copo, ${R(u.litre)} por litro.`:'Preencha o custo do barril para ver quanto sobra.'}
+const ht=()=>num(D.hours)?`${kd()} ${kd()>1?'dias':'dia'} × ${f(num(D.hours),1)} h = ${f(kd()*num(D.hours),1)} horas de evento.`:'';
+const kd=()=>Math.min(15,Math.max(1,Math.floor(num(D.nd))||1));
+function resplit(){D.dp=kd()>1?split(Math.round(num(D.people)),kd()).map(iv):[];$('days').innerHTML=days()}
+function days(){if(kd()<2)return'';return`<fieldset><legend>Público por dia</legend><p class="mut">Dividi por igual. Se algum dia enche mais, mude aqui e o total se ajusta.</p><div class="g">${D.dp.map((_,i)=>I(`dp.${i}`,`Dia ${i+1}${D.date?', '+dt(plus(D.date,i)).slice(0,5):''}`,'numeric')).join('')}</div></fieldset>`}
+function sum(){const k=D.kegs.reduce((s,k)=>s+Math.max(0,num(k.n)-num(k.back))*num(k.cost),0),o=D.costs.reduce((s,c)=>s+num(c.v),0);return`Barris ${R(k)} + outros ${R(o)} = ${R(k+o)} para cobrir`}
+function form(){$('dlg').innerHTML=`<form id="fm" novalidate><h2>${D.id?'Editar evento':'Novo evento'}</h2>${I('name','Nome do evento','text','Festa na praça')}<div class="g" style="margin-top:12px">${I('date','Primeiro dia','date')}${I('nd','Quantos dias','numeric')}${I('people','Público total','numeric')}${I('hours','Horas por dia')}</div><p id="ht" class="mut" style="margin:10px 0 0">${ht()}</p><div id="days">${days()}</div>
+<fieldset><legend>Copos e preços</legend><p class="mut">Coloque o preço só nos tamanhos que vai vender. Mudou o preço no meio do evento? Some outro tamanho com o preço novo, assim os copos já vendidos não mudam.</p>${D.taps.map((t,i)=>`<div class="it">${I(`taps.${i}.name`,'Chopp desta torneira','text')}${t.sizes.map((z,j)=>`<div class="sz"><div class="g3">${I(`taps.${i}.sizes.${j}.ml`,'Copo em ml','numeric')}${I(`taps.${i}.sizes.${j}.price`,'Preço R$')}${I(`taps.${i}.sizes.${j}.cc`,'Custo do copo R$','decimal','0,00')}</div><div class="row" style="justify-content:space-between"><span class="mut" id="u-${i}-${j}">${hint(t,z)}</span>${sold(z.id)?`<span class="mut">${f(sold(z.id))} vendidos</span>`:t.sizes.length>1?`<button type="button" class="q" data-a="rz" data-i="${i}" data-j="${j}">Tirar</button>`:''}</div></div>`).join('')}<button type="button" data-a="az" data-i="${i}">Outro tamanho</button>${D.taps.length>1&&!t.sizes.some(z=>sold(z.id))?`<button type="button" class="q" data-a="rt" data-i="${i}">Tirar torneira</button>`:''}</div>`).join('')}${D.taps.length<4?'<button type="button" data-a="at">Mais uma torneira</button>':''}</fieldset>
+<fieldset><legend>Barris</legend>${D.kegs.map((k,i)=>`<div class="it"><div class="g">${D.taps.length>1?`<label>Torneira<select id="d-k${i}" data-d="kegs.${i}.tap">${D.taps.map(t=>`<option value="${E(t.id)}" ${t.id===k.tap?'selected':''}>${E(t.name||'Sem nome')}</option>`).join('')}</select></label>`:''}${I(`kegs.${i}.n`,'Quantidade','numeric')}${I(`kegs.${i}.l`,'Litros por barril')}${I(`kegs.${i}.cost`,'Custo de cada em R$')}${I(`kegs.${i}.back`,'Voltaram fechados','numeric','0')}</div>${D.kegs.length>1?`<button type="button" class="q" data-a="rk" data-i="${i}">Tirar barris</button>`:''}</div>`).join('')}<button type="button" data-a="ak">Mais barris</button></fieldset>
+<fieldset><legend>Outros custos</legend>${D.costs.map((k,i)=>`<div class="ct">${I(`costs.${i}.name`,'Custo','text','Gasolina')}${I(`costs.${i}.v`,'Valor R$')}<button type="button" class="q" data-a="rc" data-i="${i}" aria-label="Tirar custo ${E(k.name)}">Tirar</button></div>`).join('')}<button type="button" data-a="ac">Mais um custo</button><p style="margin:14px 0 0"><b id="sum">${sum()}</b></p></fieldset>
+<p id="er" class="warn" style="margin-top:16px" hidden></p><div class="row" style="margin-top:18px"><button class="p">Salvar evento</button><button type="button" data-a="close">Cancelar</button></div></form>`}
+async function submit(){
+  const b=(m,i)=>{$('er').textContent=m;$('er').hidden=false;$(i)?.focus()};
+  if(!D.name.trim())return b('Dê um nome ao evento.','d-name');if(!num(D.people))return b('Informe o público, mesmo que seja um chute.','d-people');if(!num(D.hours))return b('Informe a duração em horas.','d-hours');
+  for(const i in D.taps){const t=D.taps[i],g=t.sizes.findIndex(z=>num(z.price)&&!num(z.ml));if(g>=0)return b('Informe o tamanho do copo em ml.',`d-taps-${i}-sizes-${g}-ml`);const w=t.sizes.findIndex(z=>sold(z.id)&&(!num(z.price)||!num(z.ml)));if(w>=0)return b('Esse tamanho já tem copos vendidos, então precisa de ml e preço.',`d-taps-${i}-sizes-${w}-price`);if(!t.sizes.some(z=>num(z.price)))return b('Informe o preço de pelo menos um copo.',`d-taps-${i}-sizes-0-price`)}
+  if(num(D.nd)>15)return b('O máximo é 15 dias por evento.','d-nd');
+  const old=D.id?all()[D.id]:null;if(old)for(let k=kd();k<nd(old);k++)if(arr(old.taps).some(t=>sizes(t).some(z=>cnt(old,key(z.id,k)))))return b(`O dia ${k+1} já tem copos vendidos, então não dá para tirar esse dia.`,'d-nd');
+  const o=D.id?all()[D.id]:null,e={name:D.name.trim(),date:D.date,people:Math.round(num(D.people)),dp:kd()>1?D.dp.map(x=>Math.round(num(x))):[Math.round(num(D.people))],hours:num(D.hours),extra:0,costs:D.costs.map(k=>({id:k.id,name:k.name.trim()||'Outro custo',v:num(k.v)})).filter(k=>k.v),taps:D.taps.map((t,i)=>({id:t.id,name:t.name.trim()||'Torneira '+(i+1),sizes:t.sizes.map(z=>({id:z.id,ml:num(z.ml),price:num(z.price),cc:num(z.cc)})).filter(z=>z.ml&&z.price)})),kegs:D.kegs.map(k=>({id:k.id,tap:D.taps.some(t=>t.id===k.tap)?k.tap:D.taps[0].id,l:num(k.l),n:Math.round(num(k.n)),cost:num(k.cost),back:Math.min(Math.round(num(k.back)),Math.round(num(k.n)))})).filter(k=>k.n&&k.l)};
+  const keep=D;$('dlg').close();D=null;
+  if(o)patch(o.id,e);else if(!await create({id:'e'+Date.now().toString(36)+uid(),...e,meters:{},counts:{},done:false}))openForm({...keep})}
+
+function sample(){const mk=(id,name,date,people,hours,n,c,m,done,b=0)=>({id,name,date,people,hours,done,costs:[{id:'g',name:'Gasolina',v:80},{id:'i',name:'Gelo',v:70},{id:'j',name:'Ajudante',v:200}],taps:[{id:'a',name:'Pilsen',sizes:[{id:'a',ml:300,price:12,cc:.25},{id:'a5',ml:500,price:17,cc:.4}]},{id:'b',name:'IPA',sizes:[{id:'b',ml:300,price:16,cc:.25}]}],kegs:[{id:'1',tap:'a',l:50,n:n[0],cost:600,back:b},{id:'2',tap:'b',l:30,n:n[1],cost:540,back:0}],counts:{x:{a:c[0]-c[0]%50,a5:Math.round(c[0]%50*.6),b:c[1]}},meters:{a:m[0],b:m[1]}});
+  const o={};for(const e of[mk('s1','Festa junina do bairro','2026-06-20',300,6,[4,1],[520,88],[171.5,29.2],true),mk('s2','Encontro de motos','2026-09-12',180,5,[2,1],[262,70],[86.4,23],true),mk('s3','Feira gastronômica','2026-11-14',250,6,[4,1],[390,81],[128.7,26.6],true,1),mk('s4','Festa na praça','2026-12-19',220,5,[3,1],[214,46],[70.2,15.1],false)])o[e.id]=e;const v=o.s4;v.date='2026-12-18';v.people=300;v.dp=[70,130,100];v.counts={x:{a:52,a5:4,b:12,'a~2':96,'a5~2':12,'b~2':25,'a~3':52,'a5~3':5,'b~3':9}};v.meters={a:76.8,b:15.1};return o}
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a,L=list(),ev=all()[cur]||L.find(x=>!x.done)||L[0];if(a!=='del')arm='';
+  const act={new:()=>openForm(blank()),edit:()=>openForm({id:ev.id,name:ev.name,date:ev.date,nd:String(nd(ev)),dp:dp(ev).map(iv),people:iv(ev.people),hours:iv(ev.hours),costs:costs(ev).length?costs(ev).map(k=>({id:k.id,name:k.name,v:iv(k.v)})):[{id:uid(),name:'Gasolina',v:''}],taps:arr(ev.taps).map(tf),kegs:arr(ev.kegs).map(k=>({...k,l:iv(k.l),n:iv(k.n),cost:iv(k.cost),back:iv(k.back)}))}),
+  day:()=>{pickDay[ev.id]=+b.dataset.k;render()},cup:()=>cup(ev,b.dataset.t,+b.dataset.n),done:()=>patch(ev.id,{done:!ev.done}),open:()=>{cur=b.dataset.id;location.hash='evento';render()},
+  del:()=>{if(arm!==ev.id){arm=ev.id;return render()}arm='';const id=ev.id,o=ev;delete all()[id];cur='';render();if(!demo){const m=mine[id];delete mine[id];ls.s('chopp-mine',mine);put(id,()=>db.doc('events/'+id).delete()).catch(x=>{q[id]=null;evs[id]=o;if(m)mine[id]=m;render();fail(x)})}},
+  demo:()=>{demo=sample();cur='s4';F.people='300';F.days='3';render()},undemo:()=>{demo=null;cur=ls.g('chopp-cur','');F.people='';F.days='1';render()},
+  use:()=>{const p=plan(),d=blank();d.people=iv(p.p);d.hours=iv(p.h);d.nd=String(fd());d.dp=fd()>1?split(Math.round(p.p),fd()).map(iv):[];const g={};p.ks.forEach(s=>g[s]=(g[s]||0)+1);d.kegs=Object.entries(g).map(([s,n])=>kk(d.taps[0].id,+s,n));openForm(d)},
+  at:()=>{D.taps.push({id:uid(),name:'',sizes:[300,400,500].map(m=>zz(m))});form();$(`d-taps-${D.taps.length-1}-name`).focus()},rt:()=>{D.taps.splice(b.dataset.i,1);D.kegs.forEach(k=>{if(!D.taps.some(t=>t.id===k.tap))k.tap=D.taps[0].id});form()},
+  az:()=>{const t=D.taps[b.dataset.i];t.sizes.push(zz());form();$(`d-taps-${b.dataset.i}-sizes-${t.sizes.length-1}-ml`).focus()},rz:()=>{D.taps[b.dataset.i].sizes.splice(b.dataset.j,1);form()},
+  ac:()=>{D.costs.push({id:uid(),name:'',v:''});form();$(`d-costs-${D.costs.length-1}-name`).focus()},rc:()=>{D.costs.splice(b.dataset.i,1);form()},
+  ak:()=>{D.kegs.push(kk(D.taps[0].id));form();$(`d-kegs-${D.kegs.length-1}-n`).focus()},rk:()=>{D.kegs.splice(b.dataset.i,1);form()},close:()=>$('dlg').close()};act[a]?.()});
+document.addEventListener('input',e=>{const t=e.target,d=t.dataset;if(d.d){const p=d.d.split('.'),k=p.pop();p.reduce((o,x)=>o[x],D)[k]=t.value;if(d.d==='people'||d.d==='nd')resplit();else if(d.d==='date')$('days').innerHTML=days();else if(p[0]==='dp'){D.people=String(D.dp.reduce((s,x)=>s+Math.round(num(x)),0));$('d-people').value=D.people}D.taps.forEach((t,i)=>t.sizes.forEach((z,j)=>{$(`u-${i}-${j}`).textContent=hint(t,z)}));$('sum').textContent=sum();$('ht').textContent=ht()}else if(d.f){F[d.f]=t.value;$('res').innerHTML=res();$('fl').placeholder=f(plan().auto,2)}});
+document.addEventListener('change',e=>{const t=e.target,d=t.dataset;if(t.id==='sel'){cur=t.value;if(!demo)ls.s('chopp-cur',cur);render()}else if(d.s){const s=+d.s;F.sizes=t.checked?[...F.sizes,s]:F.sizes.filter(x=>x!==s);$('res').innerHTML=res()}else if(d.q){const ev=all()[$('sel').value],n=Math.round(num(t.value))-cnt(ev,d.q);t.value=cnt(ev,d.q)+n;if(n)cup(ev,d.q,n)}else if(d.x){const ev=all()[$('sel').value],[a,z]=d.x.split('|'),tp=arr(ev.taps).find(x=>x.id===a),m=remix(mix(ev,tp),z,num(t.value));t.value=m[z];patch(ev.id,{mix:{...ev.mix,[a]:m}})}else if(d.lp){const v=Math.min(90,num(t.value));t.value=v?iv(v):'0';patch($('sel').value,{lp:v})}else if(d.m){const ev=all()[$('sel').value],v=num(t.value);t.value=iv(v);patch(ev.id,{meters:{...ev.meters,[d.m]:v}})}});
+document.addEventListener('submit',e=>{e.preventDefault();submit()});$('dlg').addEventListener('close',()=>{D=null});
+$('copy').onclick=async e=>{try{await navigator.clipboard.writeText($('code').textContent);e.target.textContent='Copiado'}catch{const r=document.createRange();r.selectNodeContents($('code'));getSelection().removeAllRanges();getSelection().addRange(r);e.target.textContent='Selecionado, copie agora'}};
+addEventListener('hashchange',()=>{arm='';render();scrollTo(0,0)});addEventListener('online',flush);
+
+function start(s){if(s?.F){F=s.F;if(s.demo)demo=s.demo;cur=s.cur}render();if(s?.D)openForm(s.D)}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({F,D,demo,cur}));hot?.ready?hot.ready(start):start(hot?.data);
+(async()=>{try{db=await window.claude?.use?.('db')}catch{}
+  if(!db){state='off';say('Não consegui abrir seus dados. Entre na sua conta do Claude e recarregue. O exemplo funciona mesmo assim.');return render()}
+  const w=setTimeout(()=>say('Sem conexão com os dados. Continuo tentando.'),10000);
+  db.collection('events').onSnapshot(s=>{if(!s.metadata.fromCache){clearTimeout(w);state='ok';if(note.startsWith('Sem conexão com'))note=''}
+    evs={};s.docs.forEach(x=>{evs[x.id]={...x.data(),id:x.id}});if(!demo)render();if(state==='ok'&&Object.values(mine).some(m=>m.d))flush()},e=>{clearTimeout(w);state='off';fail(e);render()})})();
+}
+</script></body></html>
